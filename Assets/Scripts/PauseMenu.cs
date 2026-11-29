@@ -64,6 +64,9 @@ public class PauseMenu : MonoBehaviour
 
     private bool CanOpen()
     {
+        // Con el día terminado ya no se puede pausar (la partida se está cerrando)
+        if (TimeManager.Instance != null && TimeManager.Instance.IsDayOver) return false;
+
         // Esc también cierra el mapa del kiosko: ese mismo Esc no debe abrir la pausa
         KioskMapUI map = KioskMapUI.Instance;
         return map == null || (!map.IsOpen && !map.ClosedThisFrame);
@@ -152,4 +155,5 @@ public class PauseMenu : MonoBehaviour
         pendingConfirmAction = null;
         confirmPanel.SetActive(false);
     }
+
 }

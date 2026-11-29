@@ -16,6 +16,8 @@ public static class GameSession
 
     // true si el menú pidió cargar una partida al entrar a la escena del juego
     public static bool PendingLoad { get; private set; }
+    // Resultado de la última partida terminada; la pantalla de resultados lo lee
+    public static GameResult LastResult { get; private set; }
 
     // Identifica la partida en curso: sirve para no sobrescribir por accidente el guardado de otra partida
     private static string runId;
@@ -81,5 +83,10 @@ public static class GameSession
     {
         runId = string.IsNullOrEmpty(savedRunId) ? Guid.NewGuid().ToString() : savedRunId;
         SelectArchetype(archetypeId);
+    }
+
+    public static void SetLastResult(GameResult result)
+    {
+        LastResult = result;
     }
 }

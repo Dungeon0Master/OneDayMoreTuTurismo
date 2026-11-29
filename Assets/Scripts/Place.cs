@@ -132,4 +132,16 @@ private void ResolveInfo()
         else
             energy.ConsumeEnergy(-info.Energy);
     }
+
+    // Cuántos lugares (y carpas) ya se visitaron en esta partida
+    public static int CountUsed()
+    {
+        int count = 0;
+
+        foreach (Place place in All)
+        {
+            if (place.used) count++;
+        }
+        return count;
+    }
 }

@@ -12,7 +12,11 @@ public class SaveManager : MonoBehaviour
 
     public bool CanSaveNow
     {
-        get { return player == null || !player.IsMoving; }
+        get
+         {
+             bool dayOver = TimeManager.Instance != null && TimeManager.Instance.IsDayOver;
+             return !dayOver && (player == null || !player.IsMoving);
+         }
     }
 
     private void Awake()
@@ -41,7 +45,7 @@ public class SaveManager : MonoBehaviour
     {
         if (!CanSaveNow)
         {
-            Debug.LogWarning("[SaveManager] No se puede guardar a mitad de un paso.");
+            Debug.LogWarning("[SaveManager] No se puede guardar ahora (a mitad de un paso o con el día terminado)."); 
             return false;
         }
 

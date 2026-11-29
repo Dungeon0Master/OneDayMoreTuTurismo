@@ -130,6 +130,7 @@ public class KioskMapUI : MonoBehaviour
         mapCamera.enabled = false;
         mapRoot.SetActive(false);
         player.Controller.InputEnabled = true;
+        closedFrame = Time.frameCount;
     }
 
     // Solo se ofrece instalar la app estando en un kiosko y si aún no está instalada

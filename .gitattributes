@@ -1,0 +1,23 @@
+# Fusión de archivos YAML de Unity (cada integrante puede activar UnityYAMLMerge en su Git)
+*.unity merge=unityyamlmerge
+*.prefab merge=unityyamlmerge
+*.asset merge=unityyamlmerge
+*.controller merge=unityyamlmerge
+*.anim merge=unityyamlmerge
+*.mat merge=unityyamlmerge
+
+# Código C#
+*.cs diff=csharp
+
+# Binarios: no se comparan ni se modifican
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.psd binary
+*.aseprite binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.dll binary

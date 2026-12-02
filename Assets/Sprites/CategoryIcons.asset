@@ -14,14 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entries:
   - category: 0
-    sprite: {fileID: -1457430387, guid: 539869fea2dd93144ba2b8befab5c439, type: 3}
+    sprite: {fileID: 1601278785, guid: d4fc224663dba5c44a54c49c79108e11, type: 3}
   - category: 1
-    sprite: {fileID: 404120764, guid: 539869fea2dd93144ba2b8befab5c439, type: 3}
+    sprite: {fileID: 516384359, guid: d4fc224663dba5c44a54c49c79108e11, type: 3}
   - category: 2
-    sprite: {fileID: 1635204718, guid: 539869fea2dd93144ba2b8befab5c439, type: 3}
+    sprite: {fileID: -1929629785, guid: d4fc224663dba5c44a54c49c79108e11, type: 3}
   - category: 3
-    sprite: {fileID: 781521966, guid: 539869fea2dd93144ba2b8befab5c439, type: 3}
+    sprite: {fileID: 627214595, guid: d4fc224663dba5c44a54c49c79108e11, type: 3}
   - category: 4
-    sprite: {fileID: -482843315, guid: 539869fea2dd93144ba2b8befab5c439, type: 3}
+    sprite: {fileID: 1323678509, guid: d4fc224663dba5c44a54c49c79108e11, type: 3}
   - category: 5
-    sprite: {fileID: 1391200759, guid: 539869fea2dd93144ba2b8befab5c439, type: 3}
+    sprite: {fileID: 902934039, guid: d4fc224663dba5c44a54c49c79108e11, type: 3}
+  - category: 6
+    sprite: {fileID: -1141533401, guid: d4fc224663dba5c44a54c49c79108e11, type: 3}

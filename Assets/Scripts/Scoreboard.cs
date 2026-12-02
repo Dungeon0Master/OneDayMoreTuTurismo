@@ -12,7 +12,7 @@ public class ScoreEntry
     public string dateUtc;
 }
 
-// Guarda las últimas partidas terminadas, la más reciente primero.
+// Guarda las mejores partidas terminadas, de mayor a menor puntaje.
 public static class Scoreboard
 {
     public const int MaxEntries = 10;
@@ -33,28 +33,45 @@ public static class Scoreboard
         return Load().entries;
     }
 
-    public static bool Add(GameResult result)
+    // Devuelve el puesto que ocupó la partida (1 = la mejor) o 0 si no entró entre las mejores o no se pudo guardar
+    public static int Add(GameResult result)
     {
         Data data = Load();
 
-        data.entries.Insert(0, new ScoreEntry
+        ScoreEntry entry = new ScoreEntry
         {
             archetypeId = result.archetypeId,
             placesVisited = result.placesVisited,
             score = result.totalScore,
             dateUtc = DateTime.UtcNow.ToString("o"),
-        });
+        };
 
-        // Solo se conservan las últimas partidas
+        data.entries.Add(entry);
+        SortBestFirst(data.entries);
+
+        // Solo se conservan las mejores partidas
         if (data.entries.Count > MaxEntries)
             data.entries.RemoveRange(MaxEntries, data.entries.Count - MaxEntries);
 
-        return SafeFile.Write(FilePath, JsonUtility.ToJson(data));
+        if (!SafeFile.Write(FilePath, JsonUtility.ToJson(data)))
+            return 0;
+
+        return data.entries.IndexOf(entry) + 1;
     }
 
     public static void Clear()
     {
         SafeFile.Delete(FilePath);
+    }
+
+    // Mayor puntaje primero; en un empate queda arriba la partida más antigua
+    private static void SortBestFirst(List<ScoreEntry> entries)
+    {
+        entries.Sort((a, b) =>
+        {
+            int byScore = b.score.CompareTo(a.score);
+            return byScore != 0 ? byScore : string.CompareOrdinal(a.dateUtc, b.dateUtc);
+        });
     }
 
     private static Data Load()
@@ -65,7 +82,11 @@ public static class Scoreboard
         try
         {
             Data data = JsonUtility.FromJson<Data>(payload);
-            return data != null && data.entries != null ? data : new Data();
+            if (data == null || data.entries == null) return new Data();
+
+            // También ordena los marcadores guardados antes de este cambio
+            SortBestFirst(data.entries);
+            return data;
         }
         catch (Exception)
         {

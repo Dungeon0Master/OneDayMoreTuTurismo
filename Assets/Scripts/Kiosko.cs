@@ -20,7 +20,7 @@ public class Kiosk : MonoBehaviour, IInteractable
 
         // Muestra la tecla real configurada en el jugador
         if (promptText != null)
-            promptText.text = $"[{player.InteractKey}] Usar kiosko";
+            promptText.text = $"{player.InteractKey}";
 
         promptObject.SetActive(true);
     }

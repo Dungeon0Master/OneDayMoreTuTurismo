@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
 // Define qué datos tiene un lugar. Para agregar un campo nuevo, añádelo aquí.
-public enum PlaceCategory { Cultura, Historia, Compras, Monumento, Comida, Tours }
+public enum PlaceCategory { Cultura, Historia, Compras, Monumento, Comida, Tours, Eventos }
 
 public class PlaceInfo
 {
